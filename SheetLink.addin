@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>SheetLink</Name>
+        <Assembly>SheetLink\SheetLink.dll</Assembly>
+        <AddInId>94BE7861-F065-4378-A618-D9BA361AB9ED</AddInId>
+        <FullClassName>SheetLink.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>SheetLink</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

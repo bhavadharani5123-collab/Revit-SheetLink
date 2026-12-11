@@ -1,0 +1,1571 @@
+<Window
+    x:Class="SheetLink.Views.SheetLinkView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModel="clr-namespace:SheetLink.ViewModels"
+    Title="SheetExport"
+    Width="1120"
+    Height="740"
+    MinWidth="960"
+    MinHeight="600"
+    WindowStartupLocation="CenterScreen"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    FontFamily="Segoe UI, Tahoma, Arial, Nirmala UI, Traditional Arabic, Urdu Typesetting, sans-serif"
+    FlowDirection="LeftToRight"
+    Background="#F5F6F8"
+    mc:Ignorable="d"
+    d:DataContext="{d:DesignInstance viewModel:SheetLinkViewModel}">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/SheetLink;component/Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="/SheetLink;component/Resources/Styles/Controls.xaml" />
+                <ResourceDictionary Source="/SheetLink;component/Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <!-- 0: Top Header -->
+            <RowDefinition Height="Auto" />
+            <!-- 1: Divider -->
+            <RowDefinition Height="Auto" />
+            <!-- 2: Navigation Tab Strip -->
+            <RowDefinition Height="Auto" />
+            <!-- 3: Divider -->
+            <RowDefinition Height="Auto" />
+            <!-- 4: Scope & Top Action Row -->
+            <RowDefinition Height="Auto" />
+            <!-- 5: Main Workspace Content -->
+            <RowDefinition Height="*" />
+            <!-- 6: Dynamic Statistics Status Row -->
+            <RowDefinition Height="Auto" />
+            <!-- 7: Bottom Action Bar -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ROW 0: Top Header -->
+        <Border
+            Grid.Row="0"
+            Background="{StaticResource CardBackgroundBrush}"
+            Padding="18,10,18,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock FontSize="18" FontWeight="Bold" Foreground="#202124" VerticalAlignment="Center">
+                    <Run Text="Sheet" Foreground="#202124"/><Run Text="Export" Foreground="#1A73E8"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- ROW 1: Subtle Divider -->
+        <Border Grid.Row="1" Height="1" Background="{StaticResource DividerBrush}" />
+
+        <!-- ROW 2: Category Navigation Tabs & Progress Bar -->
+        <Border
+            Grid.Row="2"
+            Background="{StaticResource CardBackgroundBrush}"
+            Padding="14,0,14,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Navigation Tabs List -->
+                <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False">
+                    <StackPanel Orientation="Horizontal">
+                        <!-- Model Categories Tab -->
+                        <RadioButton
+                            GroupName="CategoryTabs"
+                            Style="{StaticResource DirootsTabItemStyle}"
+                            IsChecked="{Binding IsModelCategoriesTab, Mode=OneWay}"
+                            Command="{Binding SwitchTabCommand}"
+                            CommandParameter="Model Categories">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Model Categories" />
+                                <TextBlock Text=" " Foreground="{StaticResource StarAccentBrush}" Margin="2,0,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <Border Width="1" Height="16" Background="{StaticResource DividerBrush}" VerticalAlignment="Center" Margin="2,0,2,0" />
+
+                        <!-- Annotation Categories Tab -->
+                        <RadioButton
+                            GroupName="CategoryTabs"
+                            Style="{StaticResource DirootsTabItemStyle}"
+                            IsChecked="{Binding IsAnnotationCategoriesTab, Mode=OneWay}"
+                            Command="{Binding SwitchTabCommand}"
+                            CommandParameter="Annotation Categories">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Annotation Categories" />
+                                <TextBlock Text=" " Foreground="{StaticResource StarAccentBrush}" Margin="2,0,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <Border Width="1" Height="16" Background="{StaticResource DividerBrush}" VerticalAlignment="Center" Margin="2,0,2,0" />
+
+                        <!-- Elements Tab -->
+                        <RadioButton
+                            GroupName="CategoryTabs"
+                            Style="{StaticResource DirootsTabItemStyle}"
+                            IsChecked="{Binding IsElementsTab, Mode=OneWay}"
+                            Command="{Binding SwitchTabCommand}"
+                            CommandParameter="Elements">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Elements" />
+                                <TextBlock Text=" " Foreground="{StaticResource StarAccentBrush}" Margin="2,0,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <Border Width="1" Height="16" Background="{StaticResource DividerBrush}" VerticalAlignment="Center" Margin="2,0,2,0" />
+
+                        <!-- Schedules Tab -->
+                        <RadioButton
+                            GroupName="CategoryTabs"
+                            Style="{StaticResource DirootsTabItemStyle}"
+                            IsChecked="{Binding IsSchedulesTab, Mode=OneWay}"
+                            Command="{Binding SwitchTabCommand}"
+                            CommandParameter="Schedules">
+                            <TextBlock Text="Schedules" />
+                        </RadioButton>
+
+                        <Border Width="1" Height="16" Background="{StaticResource DividerBrush}" VerticalAlignment="Center" Margin="2,0,2,0" />
+
+                        <!-- Spatial Tab -->
+                        <RadioButton
+                            GroupName="CategoryTabs"
+                            Style="{StaticResource DirootsTabItemStyle}"
+                            IsChecked="{Binding IsSpatialTab, Mode=OneWay}"
+                            Command="{Binding SwitchTabCommand}"
+                            CommandParameter="Spatial">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Spatial" />
+                                <TextBlock Text=" " Foreground="{StaticResource StarAccentBrush}" Margin="2,0,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <Border Width="1" Height="16" Background="{StaticResource DividerBrush}" VerticalAlignment="Center" Margin="2,0,2,0" />
+
+                        <!-- Preview/Edit Tab -->
+                        <RadioButton
+                            GroupName="CategoryTabs"
+                            Style="{StaticResource DirootsTabItemStyle}"
+                            IsChecked="{Binding IsPreviewTab, Mode=OneWay}"
+                            Command="{Binding SwitchTabCommand}"
+                            CommandParameter="Preview/Edit">
+                            <TextBlock Text="Preview/Edit" />
+                        </RadioButton>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Right: Progress Indicator -->
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center"
+                    Margin="12,0,0,0">
+                    <TextBlock
+                        Text="{Binding ProgressText}"
+                        FontSize="11.5"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        VerticalAlignment="Center"
+                        Margin="0,0,8,0" />
+                    <ProgressBar
+                        Width="140"
+                        Height="7"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="{Binding ProgressPercentage}"
+                        Style="{StaticResource DirootsProgressBarStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ROW 3: Divider -->
+        <Border Grid.Row="3" Height="1" Background="{StaticResource DividerBrush}" />
+
+        <!-- ROW 4: TAB-SPECIFIC SCOPE & TOP ACTIONS ROW -->
+        <Grid Grid.Row="4" Margin="18,10,18,6">
+
+            <!-- 4A: MODEL CATEGORIES SCOPE ROW -->
+            <Grid Visibility="{Binding IsModelCategoriesTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton GroupName="ModelScopeGroup" Content="Whole Model" IsChecked="{Binding ModelScopeIsWholeModel}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="ModelScopeGroup" Content="Active View" IsChecked="{Binding ModelScopeIsActiveView}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="ModelScopeGroup" Content="Current Selection" IsChecked="{Binding ModelScopeIsCurrentSelection}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Isolate Selection" Command="{Binding IsolateSelectionCommand}" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="10,3,10,3" Height="26" FontSize="11.5" Margin="0,0,6,0" />
+                    <Button Content="Export Project Standards" Command="{Binding ExportProjectStandardsCommand}" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="10,3,10,3" Height="26" FontSize="11.5" />
+                </StackPanel>
+            </Grid>
+
+            <!-- 4B: ANNOTATION CATEGORIES SCOPE ROW -->
+            <Grid Visibility="{Binding IsAnnotationCategoriesTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton GroupName="AnnotationScopeGroup" Content="Whole Model" IsChecked="{Binding AnnotationScopeIsWholeModel}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="AnnotationScopeGroup" Content="Active View" IsChecked="{Binding AnnotationScopeIsActiveView}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="AnnotationScopeGroup" Content="Current Selection" IsChecked="{Binding AnnotationScopeIsCurrentSelection}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Isolate Selection" Command="{Binding IsolateSelectionCommand}" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="10,3,10,3" Height="26" FontSize="11.5" Margin="0,0,6,0" />
+                    <Button Content="Export Project Standards" Command="{Binding ExportProjectStandardsCommand}" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="10,3,10,3" Height="26" FontSize="11.5" />
+                </StackPanel>
+            </Grid>
+
+            <!-- 4C: ELEMENTS SCOPE ROW -->
+            <Grid Visibility="{Binding IsElementsTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton GroupName="ElementsScopeGroup" Content="Whole Model" IsChecked="{Binding ElementsScopeIsWholeModel}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="ElementsScopeGroup" Content="Active View" IsChecked="{Binding ElementsScopeIsActiveView}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="ElementsScopeGroup" Content="Current Selection" IsChecked="{Binding ElementsScopeIsCurrentSelection}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Isolate Selection" Command="{Binding IsolateSelectionCommand}" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="10,3,10,3" Height="26" FontSize="11.5" Margin="0,0,6,0" />
+                    <Button Content="Export Project Standards" Command="{Binding ExportProjectStandardsCommand}" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="10,3,10,3" Height="26" FontSize="11.5" />
+                </StackPanel>
+            </Grid>
+
+            <!-- 4D: SCHEDULES SCOPE ROW (Whole Model & Active View only) + Export Options -->
+            <Grid Visibility="{Binding IsSchedulesTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <RadioButton GroupName="SchedulesScopeGroup" Content="Whole Model" IsChecked="{Binding SchedulesScopeIsWholeModel}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                    <RadioButton GroupName="SchedulesScopeGroup" Content="Active View" IsChecked="{Binding SchedulesScopeIsActiveView}" Style="{StaticResource DirootsRadioButtonStyle}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Export Options:" FontWeight="SemiBold" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <RadioButton GroupName="SchedulesExportGroup" Content="Editable template" IsChecked="{Binding ScheduleExportIsEditableTemplate}" Style="{StaticResource DirootsRadioButtonStyle}" ToolTip="Export as an editable spreadsheet that can be imported back into Revit" Margin="0,0,12,0" />
+                    <RadioButton GroupName="SchedulesExportGroup" Content="Keep schedule formatting" IsChecked="{Binding ScheduleExportIsKeepFormatting}" Style="{StaticResource DirootsRadioButtonStyle}" ToolTip="Keep original schedule visual formatting. Note: Cannot be imported back into Revit." />
+                </StackPanel>
+            </Grid>
+
+            <!-- 4E: SPATIAL TOP ROW (Category Dropdown + Refresh Button) -->
+            <Grid Visibility="{Binding IsSpatialTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!-- Rooms Dropdown -->
+                <ComboBox
+                    Grid.Column="0"
+                    Width="140"
+                    ItemsSource="{Binding SpatialCategories}"
+                    SelectedItem="{Binding SelectedSpatialCategory}"
+                    Style="{StaticResource DirootsComboBoxStyle}" />
+                <!-- Refresh Button -->
+                <Button
+                    Grid.Column="2"
+                    Command="{Binding RefreshSpatialCommand}"
+                    Style="{StaticResource DirootsTransferButtonStyle}"
+                    Width="28" Height="26"
+                    Background="#FFF8E1"
+                    BorderBrush="#FFE082"
+                    ToolTip="Refresh Spatial Elements">
+                    <TextBlock Text="⟳" FontSize="14" Foreground="#F57F17" FontWeight="Bold" />
+                </Button>
+            </Grid>
+        </Grid>
+
+        <!-- ROW 5: MAIN WORKSPACE CONTENT -->
+        <Grid Grid.Row="5" Margin="18,4,18,6">
+
+            <!-- WORKSPACE 1: MODEL CATEGORIES, ANNOTATION CATEGORIES & ELEMENTS (3-Column Layout) -->
+            <Grid Visibility="{Binding IsCategoriesWorkflowTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <!-- Column 0: Left Panel (Categories or Elements) -->
+                    <ColumnDefinition Width="330" MinWidth="260" />
+                    <ColumnDefinition Width="10" />
+                    <!-- Column 2: Available Parameters -->
+                    <ColumnDefinition Width="*" MinWidth="240" />
+                    <!-- Column 3: Transfer Buttons [▶] [◀] -->
+                    <ColumnDefinition Width="38" />
+                    <!-- Column 4: Selected Parameters -->
+                    <ColumnDefinition Width="*" MinWidth="240" />
+                </Grid.ColumnDefinitions>
+
+                <!-- COLUMN 0: Left Panel (Categories or Elements) -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- A: SELECT CATEGORIES PANEL (Visible on Model Categories & Annotation Categories) -->
+                    <Border
+                        Grid.Row="0"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="3"
+                        Padding="10,8,10,8"
+                        Visibility="{Binding IsModelOrAnnotationTab, Converter={StaticResource BoolToVisConverter}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <!-- Title -->
+                                <RowDefinition Height="Auto" />
+                                <!-- Select All & Discipline Row -->
+                                <RowDefinition Height="Auto" />
+                                <!-- Search Row -->
+                                <RowDefinition Height="Auto" />
+                                <!-- Category List -->
+                                <RowDefinition Height="*" />
+                                <!-- Hide Unchecked Checkbox -->
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                Grid.Row="0"
+                                Text="Select Categories"
+                                Style="{StaticResource DirootsPanelHeaderStyle}"
+                                Margin="0,0,0,6" />
+
+                            <!-- Discipline Row -->
+                            <Grid Grid.Row="1" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Select All Checkbox for Categories -->
+                                <CheckBox
+                                    Grid.Column="0"
+                                    IsThreeState="True"
+                                    IsChecked="{Binding IsSelectAllModelCategories}"
+                                    Style="{StaticResource DirootsCheckBoxStyle}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0"
+                                    Visibility="{Binding IsModelCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+
+                                <CheckBox
+                                    Grid.Column="0"
+                                    IsThreeState="True"
+                                    IsChecked="{Binding IsSelectAllAnnotationCategories}"
+                                    Style="{StaticResource DirootsCheckBoxStyle}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0"
+                                    Visibility="{Binding IsAnnotationCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+
+                                <!-- Discipline Filter Dropdown -->
+                                <ComboBox
+                                    Grid.Column="1"
+                                    ItemsSource="{Binding ModelDisciplines}"
+                                    SelectedItem="{Binding SelectedModelDiscipline}"
+                                    Style="{StaticResource DirootsComboBoxStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Visibility="{Binding IsModelCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+
+                                <ComboBox
+                                    Grid.Column="1"
+                                    ItemsSource="{Binding AnnotationDisciplines}"
+                                    SelectedItem="{Binding SelectedAnnotationDiscipline}"
+                                    Style="{StaticResource DirootsComboBoxStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Visibility="{Binding IsAnnotationCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+                            </Grid>
+
+                            <!-- Search Box -->
+                            <TextBox
+                                Grid.Row="2"
+                                Text="{Binding SearchModelCategoryText, UpdateSourceTrigger=PropertyChanged}"
+                                Tag="Search"
+                                Style="{StaticResource DirootsSearchBoxStyle}"
+                                Margin="0,0,0,6"
+                                Visibility="{Binding IsModelCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+
+                            <TextBox
+                                Grid.Row="2"
+                                Text="{Binding SearchAnnotationCategoryText, UpdateSourceTrigger=PropertyChanged}"
+                                Tag="Search"
+                                Style="{StaticResource DirootsSearchBoxStyle}"
+                                Margin="0,0,0,6"
+                                Visibility="{Binding IsAnnotationCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+
+                            <!-- Scrollable Category List -->
+                            <Border
+                                Grid.Row="3"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="2"
+                                Background="{StaticResource CardInnerBackgroundBrush}">
+                                <Grid>
+                                    <!-- Model Categories List -->
+                                    <ListBox
+                                        ItemsSource="{Binding FilteredModelCategories}"
+                                        Visibility="{Binding IsModelCategoriesTab, Converter={StaticResource BoolToVisConverter}}"
+                                        BorderThickness="0"
+                                        Background="Transparent"
+                                        VirtualizingPanel.IsVirtualizing="True"
+                                        VirtualizingPanel.VirtualizationMode="Recycling"
+                                        ScrollViewer.CanContentScroll="True"
+                                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0" />
+                                                <Setter Property="Margin" Value="0" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <ContentPresenter />
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="8,4,8,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                                    <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource DirootsCheckBoxStyle}">
+                                                        <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                    </CheckBox>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+
+                                    <!-- Annotation Categories List -->
+                                    <ListBox
+                                        ItemsSource="{Binding FilteredAnnotationCategories}"
+                                        Visibility="{Binding IsAnnotationCategoriesTab, Converter={StaticResource BoolToVisConverter}}"
+                                        BorderThickness="0"
+                                        Background="Transparent"
+                                        VirtualizingPanel.IsVirtualizing="True"
+                                        VirtualizingPanel.VirtualizationMode="Recycling"
+                                        ScrollViewer.CanContentScroll="True"
+                                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0" />
+                                                <Setter Property="Margin" Value="0" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <ContentPresenter />
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="8,4,8,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                                    <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource DirootsCheckBoxStyle}">
+                                                        <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                    </CheckBox>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </Border>
+
+                            <!-- Hide Unchecked Categories -->
+                            <CheckBox
+                                Grid.Row="4"
+                                Content="Hide un-checked categories"
+                                IsChecked="{Binding HideUncheckedModelCategories}"
+                                Style="{StaticResource DirootsCheckBoxStyle}"
+                                Margin="0,6,0,0"
+                                Visibility="{Binding IsModelCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+
+                            <CheckBox
+                                Grid.Row="4"
+                                Content="Hide un-checked categories"
+                                IsChecked="{Binding HideUncheckedAnnotationCategories}"
+                                Style="{StaticResource DirootsCheckBoxStyle}"
+                                Margin="0,6,0,0"
+                                Visibility="{Binding IsAnnotationCategoriesTab, Converter={StaticResource BoolToVisConverter}}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- B: ELEMENTS TAB 2-TIER LEFT PANEL (Select Category + Select Elements) -->
+                    <Grid Grid.Row="0" Visibility="{Binding IsElementsTab, Converter={StaticResource BoolToVisConverter}}">
+                        <Grid.RowDefinitions>
+                            <!-- Top Tier: Select Category -->
+                            <RowDefinition Height="*" MinHeight="140" />
+                            <RowDefinition Height="6" />
+                            <!-- Bottom Tier: Select Elements -->
+                            <RowDefinition Height="*" MinHeight="140" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Top Tier: Select Category -->
+                        <Border
+                            Grid.Row="0"
+                            Background="{StaticResource CardBackgroundBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="10,6,10,6">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Select Category" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,4" />
+
+                                <ComboBox
+                                    Grid.Row="1"
+                                    ItemsSource="{Binding ElementDisciplines}"
+                                    SelectedItem="{Binding SelectedElementDiscipline}"
+                                    Style="{StaticResource DirootsComboBoxStyle}"
+                                    Margin="0,0,0,4" />
+
+                                <TextBox
+                                    Grid.Row="2"
+                                    Text="{Binding SearchElementCategoryText, UpdateSourceTrigger=PropertyChanged}"
+                                    Tag="Search"
+                                    Style="{StaticResource DirootsSearchBoxStyle}"
+                                    Margin="0,0,0,4" />
+
+                                <Border
+                                    Grid.Row="3"
+                                    BorderBrush="{StaticResource DividerBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="2"
+                                    Background="{StaticResource CardInnerBackgroundBrush}">
+                                    <ListBox
+                                        ItemsSource="{Binding FilteredElementCategories}"
+                                        SelectedValuePath="Name"
+                                        SelectedValue="{Binding SelectedElementCategory}"
+                                        SelectedItem="{Binding SelectedElementCategoryModel}"
+                                        BorderThickness="0"
+                                        Background="Transparent"
+                                        VirtualizingPanel.IsVirtualizing="True"
+                                        VirtualizingPanel.VirtualizationMode="Recycling"
+                                        ScrollViewer.CanContentScroll="True">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="4,2,4,2" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Bottom Tier: Select Elements -->
+                        <Border
+                            Grid.Row="2"
+                            Background="{StaticResource CardBackgroundBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            Padding="10,6,10,6">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Header + Select All on same row -->
+                                <Grid Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Select Elements" Style="{StaticResource DirootsPanelHeaderStyle}" VerticalAlignment="Center" />
+                                    <CheckBox
+                                        Grid.Column="1"
+                                        Content="Select All"
+                                        IsThreeState="True"
+                                        IsChecked="{Binding IsSelectAllElements}"
+                                        Style="{StaticResource DirootsCheckBoxStyle}"
+                                        VerticalAlignment="Center"
+                                        Margin="8,0,0,0" />
+                                </Grid>
+
+                                <TextBox
+                                    Grid.Row="1"
+                                    Text="{Binding SearchElementText, UpdateSourceTrigger=PropertyChanged}"
+                                    Tag="Search"
+                                    Style="{StaticResource DirootsSearchBoxStyle}"
+                                    Margin="0,4,0,4" />
+
+                                <Border
+                                    Grid.Row="2"
+                                    BorderBrush="{StaticResource DividerBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="2"
+                                    Background="{StaticResource CardInnerBackgroundBrush}">
+                                    <ListBox
+                                        ItemsSource="{Binding FilteredElementsList}"
+                                        BorderThickness="0"
+                                        Background="Transparent"
+                                        VirtualizingPanel.IsVirtualizing="True"
+                                        VirtualizingPanel.VirtualizationMode="Recycling"
+                                        ScrollViewer.CanContentScroll="True"
+                                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Padding" Value="0" />
+                                                <Setter Property="Margin" Value="0" />
+                                                <Setter Property="BorderThickness" Value="0" />
+                                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <ContentPresenter />
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="6,3,6,3" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                                    <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource DirootsCheckBoxStyle}">
+                                                        <TextBlock Text="{Binding DisplayName}" FontSize="11.5" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                    </CheckBox>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Border>
+
+                                <CheckBox
+                                    Grid.Row="3"
+                                    Content="Hide un-checked elements"
+                                    IsChecked="{Binding HideUncheckedElements}"
+                                    Style="{StaticResource DirootsCheckBoxStyle}"
+                                    Margin="0,4,0,0" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Sub-Options below left panel: Include Linked Files -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
+                        <CheckBox
+                            Content="Include Linked Files"
+                            IsChecked="{Binding IncludeLinkedFiles}"
+                            Style="{StaticResource DirootsCheckBoxStyle}"
+                            Margin="0,0,14,0" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- COLUMN 2: Available Parameters -->
+                <Border
+                    Grid.Column="2"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    Padding="10,8,10,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Available Parameters" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                        <ComboBox
+                            Grid.Row="1"
+                            ItemsSource="{Binding ParameterFilterModes}"
+                            SelectedItem="{Binding AvailableParamFilterMode}"
+                            Style="{StaticResource DirootsComboBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Text="{Binding AvailableParamSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            Tag="Search"
+                            Style="{StaticResource DirootsSearchBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <Border
+                            Grid.Row="3"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Background="{StaticResource CardInnerBackgroundBrush}">
+                            <ListBox
+                                x:Name="AvailableParamsList1"
+                                ItemsSource="{Binding FilteredAvailableParameters}"
+                                SelectedItem="{Binding SelectedAvailableParameter}"
+                                SelectionMode="Extended"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling"
+                                ScrollViewer.CanContentScroll="True">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="6,4,6,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    Grid.Column="0"
+                                                    Text="{Binding Name}"
+                                                    FontSize="12"
+                                                    Foreground="{StaticResource TextPrimaryBrush}"
+                                                    VerticalAlignment="Center" />
+                                                <Border
+                                                    Grid.Column="1"
+                                                    Background="{Binding BadgeBackground}"
+                                                    CornerRadius="2"
+                                                    Padding="6,1,6,1"
+                                                    Margin="4,0,0,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="5" Height="5" Fill="{Binding BadgeForeground}" Margin="0,0,4,0"
+                                                                 Visibility="{Binding HasDot, Converter={StaticResource BoolToVisConverter}}" />
+                                                        <TextBlock Text="{Binding KindLabel}" FontSize="10.5" Foreground="{Binding BadgeForeground}" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <!-- Legend Bar (Instance, Type, Read-only badges) -->
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                            <Border Background="#E8F5E9" CornerRadius="2" Padding="6,2,6,2" Margin="0,0,8,0">
+                                <TextBlock Text="Instance" FontSize="11" Foreground="#2E7D32" FontWeight="SemiBold" />
+                            </Border>
+                            <Border Background="#FFF9C4" CornerRadius="2" Padding="6,2,6,2" Margin="0,0,8,0">
+                                <TextBlock Text="Type" FontSize="11" Foreground="#F57F17" FontWeight="SemiBold" />
+                            </Border>
+                            <Border Background="#FFEBEE" CornerRadius="2" Padding="6,2,6,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="5" Height="5" Fill="#C62828" Margin="0,0,4,0" />
+                                    <TextBlock Text="Read-only" FontSize="11" Foreground="#C62828" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- COLUMN 3: Center Transfer Buttons [▶] [◀] -->
+                <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Button
+                        Content="▶"
+                        Command="{Binding AddParameterCommand}"
+                        CommandParameter="{Binding SelectedItems, ElementName=AvailableParamsList1}"
+                        Style="{StaticResource DirootsTransferButtonStyle}"
+                        Margin="0,0,0,8" />
+                    <Button
+                        Content="◀"
+                        Command="{Binding RemoveParameterCommand}"
+                        CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList1}"
+                        Style="{StaticResource DirootsTransferButtonStyle}" />
+                </StackPanel>
+
+                <!-- COLUMN 4: Selected Parameters -->
+                <Border
+                    Grid.Column="4"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    Padding="10,8,10,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Selected Parameters" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                        <ComboBox
+                            Grid.Row="1"
+                            ItemsSource="{Binding ParameterFilterModes}"
+                            SelectedItem="{Binding SelectedParamFilterMode}"
+                            Style="{StaticResource DirootsComboBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Text="{Binding SelectedParamSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            Tag="Search"
+                            Style="{StaticResource DirootsSearchBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <Border
+                            Grid.Row="3"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Background="{StaticResource CardInnerBackgroundBrush}">
+                            <ListBox
+                                x:Name="SelectedParamsList1"
+                                ItemsSource="{Binding FilteredSelectedParameters}"
+                                SelectedItem="{Binding SelectedTargetParameter}"
+                                SelectionMode="Extended"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling"
+                                ScrollViewer.CanContentScroll="True">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="6,4,6,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    Grid.Column="0"
+                                                    Text="{Binding Name}"
+                                                    FontSize="12"
+                                                    Foreground="{StaticResource TextPrimaryBrush}"
+                                                    VerticalAlignment="Center" />
+                                                <Border
+                                                    Grid.Column="1"
+                                                    Background="{Binding BadgeBackground}"
+                                                    CornerRadius="2"
+                                                    Padding="6,1,6,1"
+                                                    Margin="4,0,0,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="5" Height="5" Fill="{Binding BadgeForeground}" Margin="0,0,4,0"
+                                                                 Visibility="{Binding HasDot, Converter={StaticResource BoolToVisConverter}}" />
+                                                        <TextBlock Text="{Binding KindLabel}" FontSize="10.5" Foreground="{Binding BadgeForeground}" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <!-- Reorder Button Bar: [ ▲ ] [ ▼ ] [ ⟳ ] -->
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                            <Button Content="▲" ToolTip="Move Up" Command="{Binding MoveParameterUpCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList1}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                            <Button Content="▼" ToolTip="Move Down" Command="{Binding MoveParameterDownCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList1}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                            <Button Content="⟳" ToolTip="Reset Order" Command="{Binding ResetParameterOrderCommand}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- WORKSPACE 2: SPATIAL TAB (Matching Screenshot 2) -->
+            <Grid Visibility="{Binding IsSpatialTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <!-- Column 0: Select Rooms Table -->
+                    <ColumnDefinition Width="330" MinWidth="260" />
+                    <ColumnDefinition Width="10" />
+                    <!-- Column 2: Available Parameters -->
+                    <ColumnDefinition Width="*" MinWidth="240" />
+                    <!-- Column 3: Transfer Buttons -->
+                    <ColumnDefinition Width="38" />
+                    <!-- Column 4: Selected Parameters -->
+                    <ColumnDefinition Width="*" MinWidth="240" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Col 0: Select Rooms -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border
+                        Grid.Row="0"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="3"
+                        Padding="10,8,10,8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Select Rooms" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                            <TextBox
+                                Grid.Row="1"
+                                Text="{Binding SearchSpatialRoomText, UpdateSourceTrigger=PropertyChanged}"
+                                Tag="Search"
+                                Style="{StaticResource DirootsSearchBoxStyle}"
+                                Margin="0,0,0,6" />
+
+                            <!-- Header Bar with Number | Name Columns -->
+                            <Border Grid.Row="2" Background="#F1F3F5" BorderBrush="#CFD4DC" BorderThickness="1,1,1,0" Padding="8,4,8,4">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="26" />
+                                        <ColumnDefinition Width="70" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox
+                                        Grid.Column="0"
+                                        IsThreeState="True"
+                                        IsChecked="{Binding IsSelectAllSpatial}"
+                                        Style="{StaticResource DirootsCheckBoxStyle}"
+                                        VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="Number" FontWeight="SemiBold" FontSize="11.5" Foreground="#495057" />
+                                    <TextBlock Grid.Column="2" Text="Name" FontWeight="SemiBold" FontSize="11.5" Foreground="#495057" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Scrollable Rooms List (virtualized) -->
+                            <Border
+                                Grid.Row="3"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                Background="{StaticResource CardInnerBackgroundBrush}">
+                                <ListBox
+                                    ItemsSource="{Binding FilteredSpatialRoomsList}"
+                                    BorderThickness="0"
+                                    Background="Transparent"
+                                    VirtualizingPanel.IsVirtualizing="True"
+                                    VirtualizingPanel.VirtualizationMode="Recycling"
+                                    ScrollViewer.CanContentScroll="True"
+                                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                        <ContentPresenter />
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="8,4,8,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="26" />
+                                                        <ColumnDefinition Width="70" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" Style="{StaticResource DirootsCheckBoxStyle}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Number}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+
+                            <CheckBox
+                                Grid.Row="4"
+                                Content="Hide un-checked elements"
+                                IsChecked="{Binding HideUncheckedSpatialRooms}"
+                                Style="{StaticResource DirootsCheckBoxStyle}"
+                                Margin="0,6,0,0" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
+                        <CheckBox Content="Include Linked Files" IsChecked="{Binding IncludeLinkedFilesSpatial}" Style="{StaticResource DirootsCheckBoxStyle}" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Col 2: Available Parameters for Spatial -->
+                <Border
+                    Grid.Column="2"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    Padding="10,8,10,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Available Parameters" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                        <ComboBox
+                            Grid.Row="1"
+                            ItemsSource="{Binding ParameterFilterModes}"
+                            SelectedItem="{Binding AvailableParamFilterMode}"
+                            Style="{StaticResource DirootsComboBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Text="{Binding AvailableParamSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            Tag="Search"
+                            Style="{StaticResource DirootsSearchBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <Border
+                            Grid.Row="3"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Background="{StaticResource CardInnerBackgroundBrush}">
+                            <ListBox
+                                x:Name="AvailableParamsList2"
+                                ItemsSource="{Binding FilteredAvailableParameters}"
+                                SelectedItem="{Binding SelectedAvailableParameter}"
+                                SelectionMode="Extended"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling"
+                                ScrollViewer.CanContentScroll="True">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="6,4,6,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                                <Border Grid.Column="1" Background="{Binding BadgeBackground}" CornerRadius="2" Padding="6,1,6,1" Margin="4,0,0,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="5" Height="5" Fill="{Binding BadgeForeground}" Margin="0,0,4,0" Visibility="{Binding HasDot, Converter={StaticResource BoolToVisConverter}}" />
+                                                        <TextBlock Text="{Binding KindLabel}" FontSize="10.5" Foreground="{Binding BadgeForeground}" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <!-- Legend Bar for Spatial (Instance & Read-only only) -->
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                            <Border Background="#E8F5E9" CornerRadius="2" Padding="6,2,6,2" Margin="0,0,8,0">
+                                <TextBlock Text="Instance" FontSize="11" Foreground="#2E7D32" FontWeight="SemiBold" />
+                            </Border>
+                            <Border Background="#FFEBEE" CornerRadius="2" Padding="6,2,6,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="5" Height="5" Fill="#C62828" Margin="0,0,4,0" />
+                                    <TextBlock Text="Read-only" FontSize="11" Foreground="#C62828" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Col 3: Transfer Buttons -->
+                <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Button Content="▶" Command="{Binding AddParameterCommand}" CommandParameter="{Binding SelectedItems, ElementName=AvailableParamsList2}" Style="{StaticResource DirootsTransferButtonStyle}" Margin="0,0,0,8" />
+                    <Button Content="◀" Command="{Binding RemoveParameterCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList2}" Style="{StaticResource DirootsTransferButtonStyle}" />
+                </StackPanel>
+
+                <!-- Col 4: Selected Parameters for Spatial -->
+                <Border
+                    Grid.Column="4"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    Padding="10,8,10,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Selected Parameters" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                        <ComboBox
+                            Grid.Row="1"
+                            ItemsSource="{Binding ParameterFilterModes}"
+                            SelectedItem="{Binding SelectedParamFilterMode}"
+                            Style="{StaticResource DirootsComboBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Text="{Binding SelectedParamSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            Tag="Search"
+                            Style="{StaticResource DirootsSearchBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <Border
+                            Grid.Row="3"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Background="{StaticResource CardInnerBackgroundBrush}">
+                            <ListBox
+                                x:Name="SelectedParamsList2"
+                                ItemsSource="{Binding FilteredSelectedParameters}"
+                                SelectedItem="{Binding SelectedTargetParameter}"
+                                SelectionMode="Extended"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling"
+                                ScrollViewer.CanContentScroll="True">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="6,4,6,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                                <Border Grid.Column="1" Background="{Binding BadgeBackground}" CornerRadius="2" Padding="6,1,6,1" Margin="4,0,0,0">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Ellipse Width="5" Height="5" Fill="{Binding BadgeForeground}" Margin="0,0,4,0" Visibility="{Binding HasDot, Converter={StaticResource BoolToVisConverter}}" />
+                                                        <TextBlock Text="{Binding KindLabel}" FontSize="10.5" Foreground="{Binding BadgeForeground}" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                            <Button Content="▲" ToolTip="Move Up" Command="{Binding MoveParameterUpCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList2}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                            <Button Content="▼" ToolTip="Move Down" Command="{Binding MoveParameterDownCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList2}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                            <Button Content="⟳" ToolTip="Reset Order" Command="{Binding ResetParameterOrderCommand}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+
+            <!-- WORKSPACE 3: SCHEDULES TAB (2 COLUMNS: SELECT SCHEDULES & SELECTED PARAMETERS) -->
+            <Grid Visibility="{Binding IsSchedulesTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid.ColumnDefinitions>
+                    <!-- Part 1: Select Schedules -->
+                    <ColumnDefinition Width="*" MinWidth="260" />
+                    <ColumnDefinition Width="10" />
+                    <!-- Part 2: Selected Parameters -->
+                    <ColumnDefinition Width="*" MinWidth="260" />
+                </Grid.ColumnDefinitions>
+
+                <!-- PART 1: Select Schedules -->
+                <Border
+                    Grid.Column="0"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    Padding="10,8,10,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Select Schedules" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                        <!-- Select All Checkbox -->
+                        <CheckBox
+                            Grid.Row="1"
+                            IsThreeState="True"
+                            IsChecked="{Binding IsSelectAllSchedules}"
+                            Style="{StaticResource DirootsCheckBoxStyle}"
+                            VerticalAlignment="Center"
+                            Margin="0,0,0,6" />
+
+                        <!-- Search Schedules Input -->
+                        <TextBox
+                            Grid.Row="2"
+                            Text="{Binding SearchScheduleText, UpdateSourceTrigger=PropertyChanged}"
+                            Tag="Search"
+                            Style="{StaticResource DirootsSearchBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <!-- Scrollable Schedule Checkbox List (virtualized) -->
+                        <Border
+                            Grid.Row="3"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Background="{StaticResource CardInnerBackgroundBrush}">
+                            <ListBox
+                                ItemsSource="{Binding FilteredSchedules}"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling"
+                                ScrollViewer.CanContentScroll="True"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <ContentPresenter />
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="8,4,8,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                            <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource DirootsCheckBoxStyle}">
+                                                <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                            </CheckBox>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <Border Grid.Row="4" Height="1" Background="{StaticResource DividerBrush}" Margin="0,8,0,0" />
+
+                        <!-- Hide Unchecked Schedules Checkbox -->
+                        <CheckBox
+                            Grid.Row="5"
+                            Content="Hide un-checked schedules"
+                            IsChecked="{Binding HideUncheckedSchedules}"
+                            Style="{StaticResource DirootsCheckBoxStyle}"
+                            Margin="0,6,0,0" />
+                    </Grid>
+                </Border>
+
+                <!-- PART 2: Selected Parameters for Schedules -->
+                <Border
+                    Grid.Column="2"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    Padding="10,8,10,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Selected Parameters" Style="{StaticResource DirootsPanelHeaderStyle}" Margin="0,0,0,6" />
+
+                        <ComboBox
+                            Grid.Row="1"
+                            ItemsSource="{Binding ParameterFilterModes}"
+                            SelectedItem="{Binding SelectedParamFilterMode}"
+                            Style="{StaticResource DirootsComboBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <TextBox
+                            Grid.Row="2"
+                            Text="{Binding SelectedParamSearchText, UpdateSourceTrigger=PropertyChanged}"
+                            Tag="Search"
+                            Style="{StaticResource DirootsSearchBoxStyle}"
+                            Margin="0,0,0,6" />
+
+                        <!-- Selected Parameters List -->
+                        <Border
+                            Grid.Row="3"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Background="{StaticResource CardInnerBackgroundBrush}">
+                            <ListBox
+                                x:Name="SelectedParamsList3"
+                                ItemsSource="{Binding FilteredSelectedParameters}"
+                                SelectedItem="{Binding SelectedTargetParameter}"
+                                SelectionMode="Extended"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling"
+                                ScrollViewer.CanContentScroll="True">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="6,4,6,4" BorderBrush="#F1F3F5" BorderThickness="0,0,0,1">
+                                            <Border.ToolTip>
+                                                <ToolTip>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                                        <TextBlock Text="{Binding ParameterType, StringFormat='Data Type: {0}'}" />
+                                                        <TextBlock Text="{Binding ParameterSource, StringFormat='Source: {0}'}"
+                                                                   Visibility="{Binding HasParameterSource, Converter={StaticResource BoolToVisConverter}}" />
+                                                        <TextBlock Text="{Binding KindLabel, StringFormat='Kind: {0}'}" />
+                                                    </StackPanel>
+                                                </ToolTip>
+                                            </Border.ToolTip>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <!-- Source Origin Badge -->
+                                                    <Border Background="{Binding SourceBadgeBackground}" CornerRadius="2" Padding="5,1,5,1" Margin="0,0,4,0"
+                                                            Visibility="{Binding HasParameterSource, Converter={StaticResource BoolToVisConverter}}">
+                                                        <TextBlock Text="{Binding ParameterSource}" FontSize="10" Foreground="{Binding SourceBadgeForeground}" FontWeight="SemiBold" />
+                                                    </Border>
+                                                    <!-- Instance/Type/Read-only Badge -->
+                                                    <Border Background="{Binding BadgeBackground}" CornerRadius="2" Padding="6,1,6,1">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Ellipse Width="5" Height="5" Fill="{Binding BadgeForeground}" Margin="0,0,4,0"
+                                                                     Visibility="{Binding HasDot, Converter={StaticResource BoolToVisConverter}}" />
+                                                            <TextBlock Text="{Binding KindLabel}" FontSize="10.5" Foreground="{Binding BadgeForeground}" FontWeight="SemiBold" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Border>
+
+                        <!-- Reorder Button Bar: [ ▲ ] [ ▼ ] [ ⟳ ] -->
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                            <Button Content="▲" ToolTip="Move Up" Command="{Binding MoveParameterUpCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList3}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                            <Button Content="▼" ToolTip="Move Down" Command="{Binding MoveParameterDownCommand}" CommandParameter="{Binding SelectedItems, ElementName=SelectedParamsList3}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                            <Button Content="⟳" ToolTip="Reset Order" Command="{Binding ResetParameterOrderCommand}" Style="{StaticResource DirootsReorderButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- WORKSPACE 4: PREVIEW/EDIT TAB (Matching Screenshot 1) -->
+            <Border
+                Background="{StaticResource CardBackgroundBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="3"
+                Padding="8"
+                Visibility="{Binding IsPreviewTab, Converter={StaticResource BoolToVisConverter}}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Preview Top Bar -->
+                    <Border Grid.Row="0" Background="#F8F9FA" BorderBrush="#CFD4DC" BorderThickness="1" CornerRadius="2" Padding="8,6,8,6" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Model Data Preview &amp; Edit" FontWeight="SemiBold" FontSize="12.5" Foreground="#374151" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="Double-click any cell to edit parameter values" FontSize="11.5" Foreground="#6B7280" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding PreviewRecordCountText}" FontSize="11.5" Foreground="#4B5563" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Spreadsheet DataGrid -->
+                    <DataGrid
+                        x:Name="PreviewGrid"
+                        Grid.Row="1"
+                        ItemsSource="{Binding PreviewDataTable}"
+                        AutoGenerateColumns="True"
+                        AutoGeneratingColumn="PreviewGrid_AutoGeneratingColumn"
+                        CanUserAddRows="False"
+                        CanUserDeleteRows="False"
+                        GridLinesVisibility="All"
+                        HorizontalGridLinesBrush="#E5E7EB"
+                        VerticalGridLinesBrush="#E5E7EB"
+                        Background="#FFFFFF"
+                        RowBackground="#FFFFFF"
+                        AlternatingRowBackground="#F9FAFB"
+                        BorderBrush="#D1D5DB"
+                        BorderThickness="1"
+                        FontSize="12"
+                        RowHeight="24"
+                        ColumnHeaderHeight="28">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#F3F4F6" />
+                                <Setter Property="Foreground" Value="#374151" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="Padding" Value="8,4,8,4" />
+                                <Setter Property="BorderThickness" Value="0,0,1,1" />
+                                <Setter Property="BorderBrush" Value="#D1D5DB" />
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+        </Grid>
+
+        <!-- ROW 6: Dynamic Statistics Row -->
+        <TextBlock
+            Grid.Row="6"
+            Text="{Binding StatusStatisticsText}"
+            Style="{StaticResource DirootsStatusStatsStyle}"
+            Margin="18,4,18,8" />
+
+        <!-- ROW 7: Bottom Action Bar (Diroots Exact Styling) -->
+        <Grid Grid.Row="7" Margin="18,0,18,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+
+            <!-- Right Buttons: Reset Values, Preview/Edit, Import ▼, Export/Update Model -->
+            <StackPanel
+                Grid.Column="2"
+                Orientation="Horizontal"
+                VerticalAlignment="Center">
+
+                <Button
+                    Content="Reset Values"
+                    Click="ResetValuesButton_Click"
+                    Command="{Binding ResetValuesCommand}"
+                    Style="{StaticResource DirootsSecondaryButtonStyle}"
+                    Margin="0,0,8,0" />
+
+                <!-- Preview/Edit Button (hidden when on Preview tab) -->
+                <Button
+                    Content="Preview"
+                    Command="{Binding PreviewCommand}"
+                    Style="{StaticResource DirootsSecondaryButtonStyle}"
+                    Visibility="{Binding ShowImportAndPreviewButtons, Converter={StaticResource BoolToVisConverter}}"
+                    Margin="0,0,8,0" />
+
+                <!-- Import Dropdown with Popup (hidden on Preview tab) -->
+                <Grid Margin="0,0,8,0" Visibility="{Binding ShowImportAndPreviewButtons, Converter={StaticResource BoolToVisConverter}}">
+                    <Button
+                        x:Name="ImportBtn"
+                        Content="{Binding ImportButtonText}"
+                        Command="{Binding ToggleImportMenuCommand}"
+                        Style="{StaticResource DirootsGreenButtonStyle}" />
+
+                    <Popup
+                        IsOpen="{Binding IsImportMenuOpen, Mode=TwoWay}"
+                        PlacementTarget="{Binding ElementName=ImportBtn}"
+                        Placement="Top"
+                        StaysOpen="False"
+                        AllowsTransparency="True">
+                        <Border
+                            Background="#FFFFFF"
+                            BorderBrush="#BDC1C6"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Padding="2,4,2,4"
+                            Margin="0,0,0,4">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="6" ShadowDepth="2" />
+                            </Border.Effect>
+                            <StackPanel MinWidth="160">
+                                <Button Content="Import from Excel (.xlsx)" Command="{Binding ImportExcelCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                                <Button Content="Import from Google Sheets" Command="{Binding ImportGoogleSheetsAsyncCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                                <Button Content="Import from CSV (.csv)" Command="{Binding ImportCsvCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                                <Border Height="1" Background="{StaticResource DividerBrush}" Margin="2,3,2,3" />
+                                <Button Content="Configure Google Credentials..." Command="{Binding ImportSettingsCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <!-- Export Dropdown with Popup (hidden on Preview tab) -->
+                <Grid Margin="0,0,0,0" Visibility="{Binding ShowImportAndPreviewButtons, Converter={StaticResource BoolToVisConverter}}">
+                    <Button
+                        x:Name="ExportBtn"
+                        Content="{Binding ExportButtonText}"
+                        Command="{Binding ToggleExportMenuCommand}"
+                        Style="{StaticResource DirootsGreenButtonStyle}" />
+
+                    <Popup
+                        IsOpen="{Binding IsExportMenuOpen, Mode=TwoWay}"
+                        PlacementTarget="{Binding ElementName=ExportBtn}"
+                        Placement="Top"
+                        StaysOpen="False"
+                        AllowsTransparency="True">
+                        <Border
+                            Background="#FFFFFF"
+                            BorderBrush="#BDC1C6"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            Padding="2,4,2,4"
+                            Margin="0,0,0,4">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="6" ShadowDepth="2" />
+                            </Border.Effect>
+                            <StackPanel MinWidth="175">
+                                <Button Content="Export to Excel (.xlsx)" Command="{Binding ExportExcelCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                                <Button Content="Export to Google Sheets" Command="{Binding ExportGoogleSheetsAsyncCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                                <Button Content="Export to CSV (.csv)" Command="{Binding ExportCsvCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                                <Border Height="1" Background="{StaticResource DividerBrush}" Margin="2,3,2,3" />
+                                <Button Content="Export / Google Settings..." Command="{Binding ExportSettingsCommand}" Style="{StaticResource DirootsFlatButtonStyle}" HorizontalContentAlignment="Left" BorderThickness="0" Margin="2,1,2,1" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <!-- Update Model Button (only visible on Preview tab, matching DiRoots UI) -->
+                <Button
+                    Content="Update Model"
+                    Command="{Binding UpdateModelAsyncCommand}"
+                    Click="UpdateModelButton_Click"
+                    IsEnabled="{Binding CanUpdateModel}"
+                    Style="{StaticResource DirootsGreenButtonStyle}"
+                    Visibility="{Binding IsPreviewTab, Converter={StaticResource BoolToVisConverter}}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

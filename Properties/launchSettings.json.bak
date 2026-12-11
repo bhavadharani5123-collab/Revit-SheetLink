@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Sheet Link": {
+      "commandName": "Executable",
+      "executablePath": "C:\\JSE_CSharp_Projects\\SmartSchedule\\SmartSchedule.csproj"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Sheet Link": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit $(RevitVersion)\\Revit.exe",
+      "commandLineArgs": "/language ENU",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit $(RevitVersion)"
+    }
+  }
+}

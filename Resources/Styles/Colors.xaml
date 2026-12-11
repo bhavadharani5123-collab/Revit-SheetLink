@@ -1,0 +1,99 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Diroots SheetLink 2.7.2 Theme Colors -->
+    <Color x:Key="WindowBackgroundColor">#F5F6F8</Color>
+    <Color x:Key="CardBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="CardBorderColor">#CFD4DC</Color>
+    <Color x:Key="CardInnerBackgroundColor">#FCFDFE</Color>
+    <Color x:Key="DividerColor">#E2E6EC</Color>
+
+    <!-- Typography Colors -->
+    <Color x:Key="TextPrimaryColor">#202124</Color>
+    <Color x:Key="TextSecondaryColor">#5F6368</Color>
+    <Color x:Key="TextMutedColor">#80868B</Color>
+    <Color x:Key="TextPlaceholderColor">#9AA0A6</Color>
+
+    <!-- Brand / Accent Colors -->
+    <Color x:Key="PrimaryBrandColor">#1A73E8</Color>
+    <Color x:Key="PrimaryBrandHoverColor">#1557B0</Color>
+    <Color x:Key="PrimaryBrandPressedColor">#0D47A1</Color>
+    <Color x:Key="TabActiveLineColor">#202124</Color>
+    <Color x:Key="StarAccentColor">#F59E0B</Color>
+
+    <!-- Control Element Colors -->
+    <Color x:Key="InputBorderColor">#BDC1C6</Color>
+    <Color x:Key="InputFocusBorderColor">#1A73E8</Color>
+    <Color x:Key="InputBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="ListHoverBackgroundColor">#F1F3F4</Color>
+    <Color x:Key="ListSelectedBackgroundColor">#E8F0FE</Color>
+
+    <!-- Button Colors -->
+    <Color x:Key="ButtonSecondaryBackgroundColor">#FFFFFF</Color>
+    <Color x:Key="ButtonSecondaryBorderColor">#BDC1C6</Color>
+    <Color x:Key="ButtonSecondaryHoverColor">#F8F9FA</Color>
+    <Color x:Key="ButtonSecondaryPressedColor">#ECEFF1</Color>
+
+    <Color x:Key="ProgressTrackColor">#E0E4E8</Color>
+    <Color x:Key="ProgressFillColor">#1A73E8</Color>
+
+    <!-- SolidColorBrushes -->
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackgroundColor}" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackgroundColor}" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="{StaticResource CardBorderColor}" />
+    <SolidColorBrush x:Key="CardInnerBackgroundBrush" Color="{StaticResource CardInnerBackgroundColor}" />
+    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerColor}" />
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+    <SolidColorBrush x:Key="TextPlaceholderBrush" Color="{StaticResource TextPlaceholderColor}" />
+
+    <SolidColorBrush x:Key="PrimaryBrandBrush" Color="{StaticResource PrimaryBrandColor}" />
+    <SolidColorBrush x:Key="PrimaryBrandHoverBrush" Color="{StaticResource PrimaryBrandHoverColor}" />
+    <SolidColorBrush x:Key="PrimaryBrandPressedBrush" Color="{StaticResource PrimaryBrandPressedColor}" />
+    <SolidColorBrush x:Key="TabActiveLineBrush" Color="{StaticResource TabActiveLineColor}" />
+    <SolidColorBrush x:Key="StarAccentBrush" Color="{StaticResource StarAccentColor}" />
+
+    <SolidColorBrush x:Key="InputBorderBrush" Color="{StaticResource InputBorderColor}" />
+    <SolidColorBrush x:Key="InputFocusBorderBrush" Color="{StaticResource InputFocusBorderColor}" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="{StaticResource InputBackgroundColor}" />
+    <SolidColorBrush x:Key="ListHoverBackgroundBrush" Color="{StaticResource ListHoverBackgroundColor}" />
+    <SolidColorBrush x:Key="ListSelectedBackgroundBrush" Color="{StaticResource ListSelectedBackgroundColor}" />
+
+    <SolidColorBrush x:Key="ButtonSecondaryBackgroundBrush" Color="{StaticResource ButtonSecondaryBackgroundColor}" />
+    <SolidColorBrush x:Key="ButtonSecondaryBorderBrush" Color="{StaticResource ButtonSecondaryBorderColor}" />
+    <SolidColorBrush x:Key="ButtonSecondaryHoverBrush" Color="{StaticResource ButtonSecondaryHoverColor}" />
+    <SolidColorBrush x:Key="ButtonSecondaryPressedBrush" Color="{StaticResource ButtonSecondaryPressedColor}" />
+
+    <SolidColorBrush x:Key="ProgressTrackBrush" Color="{StaticResource ProgressTrackColor}" />
+    <SolidColorBrush x:Key="ProgressFillBrush" Color="{StaticResource ProgressFillColor}" />
+
+    <!-- Diroots Teal Actions (Feedback, Donate, Custom Software) -->
+    <Color x:Key="DirootsTealColor">#00BFA5</Color>
+    <Color x:Key="DirootsTealHoverColor">#00897B</Color>
+    <SolidColorBrush x:Key="DirootsTealBrush" Color="{StaticResource DirootsTealColor}" />
+    <SolidColorBrush x:Key="DirootsTealHoverBrush" Color="{StaticResource DirootsTealHoverColor}" />
+
+    <!-- Diroots Green Import/Export -->
+    <Color x:Key="DirootsGreenColor">#81C784</Color>
+    <Color x:Key="DirootsGreenHoverColor">#66BB6A</Color>
+    <SolidColorBrush x:Key="DirootsGreenBrush" Color="{StaticResource DirootsGreenColor}" />
+    <SolidColorBrush x:Key="DirootsGreenHoverBrush" Color="{StaticResource DirootsGreenHoverColor}" />
+
+    <!-- Badge Brushes -->
+    <SolidColorBrush x:Key="BadgeInstanceBgBrush" Color="#E8F5E9" />
+    <SolidColorBrush x:Key="BadgeInstanceFgBrush" Color="#2E7D32" />
+    <SolidColorBrush x:Key="BadgeTypeBgBrush" Color="#FFF9C4" />
+    <SolidColorBrush x:Key="BadgeTypeFgBrush" Color="#F57F17" />
+    <SolidColorBrush x:Key="BadgeReadOnlyBgBrush" Color="#FFEBEE" />
+    <SolidColorBrush x:Key="BadgeReadOnlyFgBrush" Color="#C62828" />
+
+    <!-- Generic Theme Alias Brushes (guarantees compatibility across all views and dialogs) -->
+    <Color x:Key="AccentColor">#1A73E8</Color>
+    <Color x:Key="BorderColor">#CFD4DC</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+
+</ResourceDictionary>

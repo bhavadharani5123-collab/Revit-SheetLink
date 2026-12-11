@@ -1,0 +1,78 @@
+<Window
+    x:Class="SheetLink.Views.GoogleSettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="SheetExport — Google Sheets Settings"
+    Width="560"
+    Height="340"
+    MinWidth="480"
+    MinHeight="300"
+    WindowStartupLocation="CenterScreen"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    FontFamily="Segoe UI, Tahoma, Arial, Nirmala UI, Traditional Arabic, Urdu Typesetting, sans-serif"
+    Background="#F5F6F8"
+    FlowDirection="LeftToRight"
+    mc:Ignorable="d">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/SheetLink;component/Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="/SheetLink;component/Resources/Styles/Controls.xaml" />
+                <ResourceDictionary Source="/SheetLink;component/Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <!-- 0: Title & Info -->
+            <RowDefinition Height="Auto" />
+            <!-- 1: Form Inputs -->
+            <RowDefinition Height="*" />
+            <!-- 2: Actions -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Margin="0,0,0,16" Background="{StaticResource CardBackgroundBrush}" CornerRadius="6" Padding="14,10">
+            <StackPanel>
+                <TextBlock Text="Google Sheets Settings" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Text="Configure Google Sheets API credentials and target spreadsheet ID or URL." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Form fields -->
+        <Border Grid.Row="1" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
+            <StackPanel VerticalAlignment="Center">
+                <!-- Spreadsheet ID or URL -->
+                <TextBlock Text="Google Spreadsheet ID or URL" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                <TextBox x:Name="TxtSpreadsheetId" Height="28" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,0,12" ToolTip="Enter Google Spreadsheet ID or paste full spreadsheet URL" />
+
+                <!-- Worksheet Name -->
+                <TextBlock Text="Worksheet Name" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                <TextBox x:Name="TxtWorksheetName" Height="28" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,0,12" ToolTip="Name of worksheet in Google Spreadsheet (default: SheetLink)" />
+
+                <!-- Credentials JSON File Path -->
+                <TextBlock Text="Google Credentials (.json)" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtCredentialsPath" Grid.Column="0" Height="28" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,8,0" IsReadOnly="False" />
+                    <Button x:Name="BtnBrowse" Grid.Column="1" Content="Browse..." Click="OnBrowseCredentialsClicked" Padding="12,4" Style="{StaticResource DirootsSecondaryButtonStyle}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Actions -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Cancel" Click="OnCancelClicked" IsCancel="True" Style="{StaticResource DirootsSecondaryButtonStyle}" Padding="16,7" Margin="0,0,10,0" />
+            <Button Content="Save Settings" Click="OnSaveClicked" IsDefault="True" Background="{StaticResource PrimaryBrandBrush}" Foreground="#FFFFFF" BorderThickness="0" FontWeight="SemiBold" Padding="18,7" Cursor="Hand" />
+        </StackPanel>
+    </Grid>
+</Window>
